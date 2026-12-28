@@ -1,6 +1,7 @@
 import joblib
 import pandas as pd
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 app = FastAPI(title="Customer Churn Prediction API")
@@ -15,7 +16,7 @@ class CustomerData(BaseModel):
 
 @app.get("/")
 def home():
-    return {"status": "online", "docs": "Go to /docs to test predictions"}
+    return FileResponse("index.html")
 
 @app.post("/predict")
 def predict_churn(data: CustomerData):
