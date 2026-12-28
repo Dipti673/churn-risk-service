@@ -151,4 +151,22 @@
 
         if (data.prediction === 'Churn') {
           outcome.innerText = 'High Churn Risk';
-          outcome.
+          outcome.className = 'text-3xl font-bold text-rose-400';
+          bar.className = 'h-full transition-all duration-500 rounded-full bg-rose-500';
+          rec.innerHTML = '<strong class="text-rose-400">Action:</strong> Consider offering a retention discount or migrating this customer to a 1-year contract.';
+        } else {
+          outcome.innerText = 'Likely to Stay';
+          outcome.className = 'text-3xl font-bold text-emerald-400';
+          bar.className = 'h-full transition-all duration-500 rounded-full bg-emerald-500';
+          rec.innerHTML = '<strong class="text-emerald-400">Action:</strong> Low churn risk. Maintain standard engagement and loyalty perks.';
+        }
+      } catch (err) {
+        alert('Error connecting to /predict. Please try again.');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Predict Churn Risk';
+      }
+    });
+  </script>
+</body>
+</html>
